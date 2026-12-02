@@ -1,0 +1,45 @@
+# clangd configuration for this N64/libdragon project.
+#
+# Translation units come from compile_commands.json, regenerate it with
+#   ./scripts/gen-compile-commands.sh
+# after adding new source files.
+
+CompileFlags:
+  # Flags clangd cannot model when parsing the code as a host TU.
+  Remove:
+    - -march=*
+    - -mtune=*
+    - -mabi=*
+    - -G*
+    - -mips*
+    - -EL
+    - -EB
+
+Index:
+  Background: Build
+
+Diagnostics:
+  ClangTidy:
+    Add:
+      - clang-analyzer-*
+      - bugprone-*
+      - performance-*
+    Remove:
+      - bugprone-easily-swappable-parameters
+      - bugprone-narrowing-conversions
+      - bugprone-implicit-widening-of-multiplication-result
+      - performance-no-int-to-ptr
+
+InlayHints:
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+  Designators: Yes
+  BlockEnd: No
+
+Hover:
+  ShowAKA: Yes
+
+Completion:
+  AllScopes: Yes
+  ArgumentLists: FullPlaceholders

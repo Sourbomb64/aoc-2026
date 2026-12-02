@@ -1,0 +1,23 @@
+# build outputs 
+build/
+.cache/
+
+# should be generated (more info in readme)
+tests/unity/
+compile_commands.json
+
+# AOC data but keep the dirs
+filesystem/
+!filesystem/.gitkeep
+tests/data
+!tests/data/.gitkeep
+
+# The just in case
+*.z64
+*.elf
+
+*.o
+*.d
+
+*.dfs
+*.map
