@@ -57,10 +57,15 @@ void test_day01_puzzle_test(void) {
     fileBufPtr[fileLen] = '\0';
     fclose(filePtr);
 
-    aoc_result_t res = solve_day(fileBufPtr, fileLen);
+    aoc_result_t solution = solve_day(fileBufPtr, fileLen);
 
-    TEST_ASSERT_EQUAL_INT64(186276, res.part1);
-    TEST_ASSERT_EQUAL_INT64(0, res.part1);
+    TEST_ASSERT_EQUAL_INT64(186276, solution.part1);
+    TEST_ASSERT_EQUAL_INT64(0, solution.part1);
+
+    const day01_debug_t *dbg = (const day01_debug_t *)solution.debug;
+    TEST_ASSERT_EQUAL_INT32(76, dbg->first);
+    TEST_ASSERT_EQUAL_INT32(57, dbg->second);
+    TEST_ASSERT_EQUAL_INT32(43, dbg->third);
 }
 
 int main(void) {
