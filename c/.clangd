@@ -5,15 +5,12 @@
 # after adding new source files.
 
 CompileFlags:
-  # Flags clangd cannot model when parsing the code as a host TU.
+  # N64 translation units are parsed for the real target (mips64-elf, o32) by
+  # scripts/gen-compile-commands.sh.  Do not strip -march/-mabi/-mips*/-EB
+  # here: clangd needs them to model the console's 32-bit size_t/long.
+  # -mtune is the only flag clang does not use (it only warns), so drop it.
   Remove:
-    - -march=*
     - -mtune=*
-    - -mabi=*
-    - -G*
-    - -mips*
-    - -EL
-    - -EB
 
 Index:
   Background: Build
