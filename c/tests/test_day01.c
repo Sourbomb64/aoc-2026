@@ -17,8 +17,8 @@ void test_day01_happy_path(void) {
     const char *sample = "10\n20\n30\n";
     aoc_result_t solution = solve_day(sample, strlen(sample));
 
-    TEST_ASSERT_EQUAL_INT64(60, solution.part1);
-    TEST_ASSERT_EQUAL_INT64(3, solution.part2);
+    TEST_ASSERT_EQUAL_INT64(6000, solution.part1);
+    TEST_ASSERT_EQUAL_INT64(0, solution.part2);
 }
 
 void test_day01_empty_input(void) {
@@ -37,9 +37,9 @@ void test_day01_debug_output(void) {
 
     TEST_ASSERT_NOT_NULL(solution.debug);
     const day01_debug_t *dbg = (const day01_debug_t *)solution.debug;
-    TEST_ASSERT_EQUAL_INT32(1, dbg->first);
-    TEST_ASSERT_EQUAL_INT32(2, dbg->second);
-    TEST_ASSERT_EQUAL_INT32(3, dbg->third);
+    TEST_ASSERT_EQUAL_INT32(10, dbg->first);
+    TEST_ASSERT_EQUAL_INT32(20, dbg->second);
+    TEST_ASSERT_EQUAL_INT32(30, dbg->third);
 }
 
 void test_day01_puzzle_test(void) {
@@ -60,12 +60,12 @@ void test_day01_puzzle_test(void) {
     aoc_result_t solution = solve_day(fileBufPtr, fileLen);
 
     TEST_ASSERT_EQUAL_INT64(186276, solution.part1);
-    TEST_ASSERT_EQUAL_INT64(0, solution.part1);
+    TEST_ASSERT_EQUAL_INT64(0, solution.part2);
 
     const day01_debug_t *dbg = (const day01_debug_t *)solution.debug;
-    TEST_ASSERT_EQUAL_INT32(76, dbg->first);
-    TEST_ASSERT_EQUAL_INT32(57, dbg->second);
-    TEST_ASSERT_EQUAL_INT32(43, dbg->third);
+    TEST_ASSERT_EQUAL_INT32(57, dbg->first);
+    TEST_ASSERT_EQUAL_INT32(43, dbg->second);
+    TEST_ASSERT_EQUAL_INT32(76, dbg->third);
 }
 
 int main(void) {

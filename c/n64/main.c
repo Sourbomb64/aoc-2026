@@ -1,12 +1,18 @@
 #include <libdragon.h>
+#include <n64sys.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <malloc.h>
 #include "day.h"
 
 int main(void) {
     console_init();
     debug_init_isviewer();
     dfs_init(DFS_DEFAULT_LOCATION);
+
+    struct mallinfo mi = mallinfo();
+    size_t total_ram = get_memory_size();
 
     FILE *filePtr = fopen(day_input_path(), "rb");
     if (!filePtr) {
@@ -37,6 +43,12 @@ int main(void) {
     printf("Part 1: %lld\n", (long long)answer.part1);
     printf("Part 2: %lld\n", (long long)answer.part2);
     printf("Time:   %llu ms\n", (unsigned long long)stopWatchElapsed);
+    printf("=== Memory Usage ===\n");
+    printf("Total RDRAM:   %u KB\n", total_ram / 1024);
+    printf("Heap Allocated: %d KB\n", mi.uordblks / 1024);
+    printf("Heap Free Pool: %d KB\n", mi.fordblks / 1024);
+    printf("Heap Arena:     %d KB\n", mi.arena / 1024);
+
     free(fileBufPtr);
 
     while (1) {
