@@ -5,33 +5,26 @@
 #include <stdlib.h>
 #include <malloc.h>
 #include "day.h"
+#include "utils.h"
 
 int main(void) {
+    // Basic libdragon stuff
     console_init();
     debug_init_isviewer();
     dfs_init(DFS_DEFAULT_LOCATION);
 
+    // used to see ram Usage
     struct mallinfo mi = mallinfo();
     size_t total_ram = get_memory_size();
 
-    FILE *filePtr = fopen(day_input_path(), "rb");
-    if (!filePtr) {
-        printf("Failed to open %s\n", day_input_path());
-        while (1) {
-        }
-    }
+    // read from file
+    fileBuffer file = makeFilePointer(day_input_path());
 
-    fseek(filePtr, 0, SEEK_END);
-    size_t fileLen = (size_t)ftell(filePtr);
-    fseek(filePtr, 0L, SEEK_SET);
-
-    char *fileBufPtr = malloc(fileLen + 1);
-    fread(fileBufPtr, 1, fileLen, filePtr);
-    fileBufPtr[fileLen] = '\0';
-    fclose(filePtr);
-
+    // start timer
     uint64_t stopWatchStart = get_ticks_ms();
-    aoc_result_t answer = solve_day(fileBufPtr, fileLen);
+    // calling out the advent of Code day
+    aoc_result_t answer = solve_day(file.filePointer, file.fileLength);
+    // end timer
     uint64_t stopWatchElapsed = get_ticks_ms() - stopWatchStart;
 
 #ifdef AOC_DEBUG
@@ -48,8 +41,6 @@ int main(void) {
     printf("Heap Allocated: %d KB\n", mi.uordblks / 1024);
     printf("Heap Free Pool: %d KB\n", mi.fordblks / 1024);
     printf("Heap Arena:     %d KB\n", mi.arena / 1024);
-
-    free(fileBufPtr);
 
     while (1) {
     }

@@ -8,7 +8,7 @@ typedef struct fileBuffer{
   size_t fileLength;
 }fileBuffer;
   
-fileBuffer makeFilePointer(char *filePath);
+fileBuffer makeFilePointer(const char *filePath);
 
 
 // hashMap
