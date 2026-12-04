@@ -11,6 +11,8 @@ include $(N64_INST)/include/n64.mk
 DAYS := $(basename $(notdir $(wildcard src/day*.c)))
 # C files that are not day like util
 COMMON_SRCS := $(filter-out src/day%.c, $(wildcard src/*.c))
+# Deployemnt path - As seen on the SummerCart
+N64_DEPLOYMENT := /HOMEBREW/
 
 N64_BUILD := build/n64
 N64_CFLAGS += -Iinclude -std=gnu17 -Wall -Wextra -Wpedantic
@@ -86,8 +88,8 @@ ram-check:
 		exit 1; \
 	fi; \
 	for elf in $$ELFS; do \
-		mips64-elf-size $$elf; \
-		TOTAL=$$(mips64-elf-size $$elf | awk 'NR==2 {print $$4}'); \
+		mips64-elf-size $$elf | numfmt --header=1 --field=1-4 --to=iec-i --suffix=B --invalid=ignore | column -t; \
+		TOTAL=$$(mips64-elf-size $$elf | awk 'NR==2 {print $$4}' ); \
 		if [ "$$TOTAL" -gt "$(N64_RAM_LIMIT)" ]; then \
 			echo "ERROR: $$elf uses $$TOTAL bytes (limit: $(N64_RAM_LIMIT))"; \
 			exit 1; \
@@ -119,6 +121,12 @@ $(HOST_BUILD)/test_%: tests/test_%.c src/%.c $(COMMON_SRCS) $(HOST_BUILD)/unity.
 $(HOST_BUILD):
 	mkdir -p $@
 
+# ==========================================
+# Utils
+# ==========================================
 # --- Clean ---
 clean:
 	rm -rf build
+# --- Deploy to SummerCart ---
+deploy-%: %
+	@./scripts/deploy.sh ./build/$*.z64  "$(N64_DEPLOYMENT)"
