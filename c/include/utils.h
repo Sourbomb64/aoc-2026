@@ -1,6 +1,17 @@
 #ifndef UTILS_H
 #define UTILS_H
 
+// File reader
+#include <stddef.h>
+typedef struct fileBuffer{
+  char* filePointer;
+  size_t fileLength;
+}fileBuffer;
+  
+fileBuffer makeFilePointer(char *filePath);
+
+
+// hashMap
 typedef struct node {
     char *key;
     int *value;
