@@ -31,7 +31,9 @@ int wayPointValue(char wayPoint) {
         val = -1;
         break;
     }
+#ifdef AOC_DEBUG
     printf("the way points value of %c is %d \n", wayPoint, val);
+#endif
     return val;
 }
 
@@ -41,7 +43,9 @@ int distances(char startLocatoin, char endLocation) {
     int distance = 0;
 
     if (next == -1) {
+#ifdef AOC_DEBUG
         printf("== end ==\n");
+#endif
         return 0;
     }
     if (at == next) {
@@ -51,7 +55,9 @@ int distances(char startLocatoin, char endLocation) {
     } else if (at > next) {
         distance += (6 + next - at);
     }
+#ifdef AOC_DEBUG
     printf("the distances of the starting waypoint %c and ending waypoint %c is %d \n<====>\n",
+#endif
            startLocatoin, endLocation, distance);
     return distance;
 }
