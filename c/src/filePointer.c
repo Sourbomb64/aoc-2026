@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-fileBuffer makeFilePointer(char *filePath) {
+fileBuffer makeFilePointer(const char *filePath) {
     FILE *filePtr = fopen(filePath, "rb");
     if (!filePtr) {
         printf("Failed to open %s\n", filePath);
