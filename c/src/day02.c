@@ -6,6 +6,72 @@ const char *day_input_path(void) {
     return "rom:/day02.txt";
 }
 
+int wayPointValue(char wayPoint) {
+    int val;
+    switch (wayPoint) {
+    case 'r':
+        val = 0;
+        break;
+    case 'o':
+        val = 1;
+        break;
+    case 'y':
+        val = 2;
+        break;
+    case 'g':
+        val = 3;
+        break;
+    case 'b':
+        val = 4;
+        break;
+    case 'v':
+        val = 5;
+        break;
+    default:
+        val = -1;
+        break;
+    }
+    printf("the way points value of %c is %d \n", wayPoint, val);
+    return val;
+}
+
+int distances(char startLocatoin, char endLocation) {
+    int at = wayPointValue(startLocatoin);
+    int next = wayPointValue(endLocation);
+    int distance = 0;
+
+    if (next == -1) {
+        printf("== end ==\n");
+        return 0;
+    }
+    if (at == next) {
+        distance += 6;
+    } else if (at < next) {
+        distance += next - at;
+    } else if (at > next) {
+        distance += (6 + next - at);
+    }
+    printf("the distances of the starting waypoint %c and ending waypoint %c is %d \n<====>\n",
+           startLocatoin, endLocation, distance);
+    return distance;
+}
+
+int findPathTraveld(const char *pointer, const char *end) {
+    int traveled = distances('r', *pointer);
+    while (pointer < end) {
+        traveled += distances(*pointer, pointer[1]);
+        pointer++;
+    }
+    return traveled;
+}
+
+const char *optimizedTraveledPath(const char *pointer, const char *end) {
+    while (pointer < end) {
+        pointer++;
+    }
+    return NULL;
+}
+
 aoc_result_t solve_day(const char *input, size_t len) {
 
     aoc_result_t solution = {0};
@@ -15,52 +81,11 @@ aoc_result_t solve_day(const char *input, size_t len) {
     }
     const char *pointer = input;
     const char *end = input + len;
-    int currentLocation = 0;
-    int nextLocation;
-    int traveled = 0;
+    const char *sortedPointer = optimizedTraveledPath(pointer, end);
 
-    while (pointer < end) {
-        switch (*pointer) {
-        case 'r':
-            nextLocation = 0;
-            break;
-        case 'o':
-            nextLocation = 1;
-            break;
-        case 'y':
-            nextLocation = 2;
-            break;
-        case 'g':
-            nextLocation = 3;
-            break;
-        case 'b':
-            nextLocation = 4;
-            break;
-        case 'v':
-            nextLocation = 5;
-            break;
-        default:
-            nextLocation = -1;
-            break;
-        }
+    solution.part1 = findPathTraveld(pointer, end);
+    solution.part2 = 0; // findPathTraveld(sortedPointer, end);
 
-        printf("currentLocation %d \nnextLocation %d \n", currentLocation, nextLocation);
-        if (nextLocation == -1)
-            break;
-        if (currentLocation == nextLocation) {
-            traveled += 6;
-        } else if (currentLocation < nextLocation) {
-            traveled += nextLocation - currentLocation;
-            currentLocation = nextLocation;
-        } else if (currentLocation > nextLocation) {
-            traveled += (6 + nextLocation - currentLocation);
-            currentLocation = nextLocation;
-        }
-        pointer++;
-        nextLocation = -1;
-        printf("traveled %d \n ====\n", traveled);
-    }
-    solution.part1 = traveled;
 #ifdef AOC_DEBUG
     solution.debug = 0;
 #endif
