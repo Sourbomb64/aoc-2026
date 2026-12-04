@@ -18,7 +18,7 @@ void test_day01_happy_path(void) {
     aoc_result_t solution = solve_day(sample, strlen(sample));
 
     TEST_ASSERT_EQUAL_INT64(6000, solution.part1);
-    TEST_ASSERT_EQUAL_INT64(0, solution.part2);
+    TEST_ASSERT_EQUAL_INT64(6000, solution.part2);
 }
 
 void test_day01_empty_input(void) {
@@ -60,7 +60,7 @@ void test_day01_puzzle_test(void) {
     aoc_result_t solution = solve_day(fileBufPtr, fileLen);
 
     TEST_ASSERT_EQUAL_INT64(186276, solution.part1);
-    TEST_ASSERT_EQUAL_INT64(0, solution.part2);
+    TEST_ASSERT_EQUAL_INT64(193050, solution.part2);
 
     const day01_debug_t *dbg = (const day01_debug_t *)solution.debug;
     TEST_ASSERT_EQUAL_INT32(57, dbg->first);

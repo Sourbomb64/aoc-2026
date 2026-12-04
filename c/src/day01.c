@@ -26,7 +26,7 @@ size_t searchList(valList list, long long int key) {
     if (list.items == NULL)
         return SIZE_MAX;
 
-    for (size_t x = 0; x <= list.count; x++) {
+    for (size_t x = 0; x < list.count; x++) {
         if (list.items[x].key == key) {
             return x;
         }
@@ -35,7 +35,7 @@ size_t searchList(valList list, long long int key) {
 }
 
 void printList(valList list) {
-    for (size_t x = 0; x <= list.count; x++) {
+    for (size_t x = 0; x < list.count; x++) {
         printf("index:%llu key:%lld value:%d \n", (unsigned long long)x, list.items[x].key,
                list.items[x].value);
     }
@@ -61,7 +61,7 @@ int apppend(valList *list, valCount item) {
 }
 
 void top3Sort(valList *list, valCount sorted[static 3]) {
-    for (size_t x = 0; x <= list->count; x++) {
+    for (size_t x = 0; x < list->count; x++) {
         if (list->items[x].value > sorted[0].value) {
             sorted[2] = sorted[1];
             sorted[1] = sorted[0];
@@ -77,7 +77,7 @@ void top3Sort(valList *list, valCount sorted[static 3]) {
 }
 
 void bottom3Sort(valList *list, valCount sorted[static 3]) {
-    for (size_t x = 0; x <= list->count; x++) {
+    for (size_t x = 0; x < list->count; x++) {
         if (list->items[x].value < sorted[0].value) {
             sorted[2] = sorted[1];
             sorted[1] = sorted[0];
@@ -150,13 +150,13 @@ aoc_result_t solve_day(const char *input, size_t inputLen) {
 void day_print_debug(const void *debug) {
     if (!debug)
         return;
-//    const day01_debug_t *dbg = (const day01_debug_t *)debug;
+    const day01_debug_t *dbg = (const day01_debug_t *)debug;
 // Ignoring warrining since int32_t and int are
 // idential in size. just diff in type.
 // and this code is only used for debug.
-//#pragma clang diagnostic ignored "-Wformat"
-//    printf("first:  %ld\n", dbg->first);
-//    printf("seconed:  %ld\n", dbg->second);
-//    printf("third:  %ld\n", dbg->third);
+#pragma clang diagnostic ignored "-Wformat"
+    printf("first:  %ld\n", dbg->first);
+    printf("seconed:  %ld\n", dbg->second);
+    printf("third:  %ld\n", dbg->third);
 }
 #endif
