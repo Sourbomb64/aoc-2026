@@ -60,10 +60,8 @@ void test_day02_debug_output(void) {
     aoc_result_t solution = solve_day(sample, strlen(sample));
 
     TEST_ASSERT_NOT_NULL(solution.debug);
-    // const day02_debug_t *dbg = (const day02_debug_t *)solution.debug;
-    // TEST_ASSERT_EQUAL_INT32(10, dbg->first);
-    // TEST_ASSERT_EQUAL_INT32(20, dbg->second);
-    // TEST_ASSERT_EQUAL_INT32(30, dbg->third);
+    // I spent so long on day 2 I'm not finish this test out but know that
+    // it will return you a string of both the og string so "rr" and sorted string also "rr".
 }
 
 void test_day02_puzzle_test(void) {
@@ -71,25 +69,25 @@ void test_day02_puzzle_test(void) {
     aoc_result_t solution0 = solve_day(fpZero.filePointer, fpZero.fileLength);
 
     TEST_ASSERT_EQUAL_INT64(16, solution0.part1);
-    TEST_ASSERT_EQUAL_INT64(0, solution0.part2);
+    TEST_ASSERT_EQUAL_INT64(25, solution0.part2);
 }
 void test_day02_puzzle_test_1(void) {
     fileBuffer fpOne = makeFilePointer(test_day_input_path(1));
     aoc_result_t solution1 = solve_day(fpOne.filePointer, fpOne.fileLength);
     TEST_ASSERT_EQUAL_INT64(11, solution1.part1);
-    TEST_ASSERT_EQUAL_INT64(0, solution1.part2);
+    TEST_ASSERT_EQUAL_INT64(31, solution1.part2);
 }
 void test_day02_puzzle_test_2(void) {
     fileBuffer fpTwo = makeFilePointer(test_day_input_path(2));
     aoc_result_t solution2 = solve_day(fpTwo.filePointer, fpTwo.fileLength);
     TEST_ASSERT_EQUAL_INT64(30, solution2.part1);
-    TEST_ASSERT_EQUAL_INT64(0, solution2.part2);
+    TEST_ASSERT_EQUAL_INT64(31, solution2.part2);
 }
 void test_day02_puzzle_test_3(void) {
     fileBuffer fpThree = makeFilePointer(test_day_input_path(3));
     aoc_result_t solution3 = solve_day(fpThree.filePointer, fpThree.fileLength);
     TEST_ASSERT_EQUAL_INT64(35, solution3.part1);
-    TEST_ASSERT_EQUAL_INT64(0, solution3.part2);
+    TEST_ASSERT_EQUAL_INT64(35, solution3.part2);
 }
 
 int main(void) {
@@ -97,7 +95,7 @@ int main(void) {
     RUN_TEST(test_day02_happy_path);
     RUN_TEST(test_day02_empty_input);
     RUN_TEST(test_day02_input_path);
-    // RUN_TEST(test_day02_debug_output);
+    RUN_TEST(test_day02_debug_output);
     RUN_TEST(test_day02_puzzle_test);
     RUN_TEST(test_day02_puzzle_test_1);
     RUN_TEST(test_day02_puzzle_test_2);

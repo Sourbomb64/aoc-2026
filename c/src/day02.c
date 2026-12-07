@@ -1,6 +1,12 @@
 #include "day.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+#ifdef AOC_DEBUG
+#include "day02.h"
+static day02_debug_t s_debug;
+#endif
 
 const char *day_input_path(void) {
     return "rom:/day02.txt";
@@ -10,7 +16,7 @@ int wayPointValue(char wayPoint) {
     int val;
     switch (wayPoint) {
     case 'r':
-        val = 0;
+        val = 6;
         break;
     case 'o':
         val = 1;
@@ -44,7 +50,7 @@ int distances(char startLocatoin, char endLocation) {
 
     if (next == -1) {
 #ifdef AOC_DEBUG
-        printf("== end ==\n");
+       printf("== end ==\n");
 #endif
         return 0;
     }
@@ -57,8 +63,8 @@ int distances(char startLocatoin, char endLocation) {
     }
 #ifdef AOC_DEBUG
     printf("the distances of the starting waypoint %c and ending waypoint %c is %d \n<====>\n",
-#endif
            startLocatoin, endLocation, distance);
+#endif
     return distance;
 }
 
@@ -71,11 +77,79 @@ int findPathTraveld(const char *pointer, const char *end) {
     return traveled;
 }
 
-const char *optimizedTraveledPath(const char *pointer, const char *end) {
+char *optimizedTraveledPath(const char *pointer, const char *end) {
+    // using Counting sort as we know how many element are in the arrey (ie wayPoints)
+    // we'll use the value of the waypoint as a way 'int' way of represnting our char.
+
+    // Max value is know as we only have 'r' - 'v' commands
+    int maxVal = 6;
+    // init and creating our occurrences array
+    int *cntArr = (int *)calloc(maxVal + 1, sizeof(int));
+
+#ifdef AOC_DEBUG
+    printf("the input:\n");
+    for (int i = 0; pointer[i] != '\0'; i++) {
+        printf("[%d,%c],", i, pointer[i]);
+    }
+    printf("\n");
+#endif
+
+    // value of the waypoint since we start at 'r'
+    // cntArr[wayPointValue('r')]++;
+    const char *firstChar = pointer;
+    int index = 0;
     while (pointer < end) {
+        // value of the waypoint at each point along the way.
+        int val = wayPointValue(*pointer);
+        if (val != -1) {
+            cntArr[val]++;
+            index++;
+        }
         pointer++;
     }
-    return NULL;
+
+#ifdef AOC_DEBUG
+    printf("occurrences of element\n");
+    for (int i = 0; i != (maxVal + 1); i++) {
+        printf("[%d,%d],", i, cntArr[i]);
+    }
+    printf("\n");
+#endif
+
+    // compute prefix sum (the part i don't understand).
+    for (int i = (maxVal - 1); i >= 0; i--) {
+        cntArr[i] += cntArr[i + 1];
+    }
+
+#ifdef AOC_DEBUG
+    printf("output prefix sum (reversied)\n");
+    for (int i = 0; i != (maxVal + 1); i++) {
+        printf("[%d,%d],", i, cntArr[i]);
+    }
+    printf("\n");
+#endif
+    // profit.
+    char *ans = (char *)malloc((index + 1) * sizeof(char));
+    if (!ans) {
+        free(cntArr);
+        return NULL;
+    }
+    while (pointer > firstChar) {
+        pointer--;
+        int val = wayPointValue(*pointer);
+        if (val != -1) {
+            cntArr[val]--;
+            ans[cntArr[val]] = *pointer;
+        }
+    }
+    ans[index] = '\0';
+#ifdef AOC_DEBUG
+    printf("ans:%s.", ans);
+    printf("\n");
+#endif
+    free(cntArr);
+
+    return ans;
 }
 
 aoc_result_t solve_day(const char *input, size_t len) {
@@ -85,15 +159,18 @@ aoc_result_t solve_day(const char *input, size_t len) {
     if (!input || len == 0) {
         return solution;
     }
-    const char *pointer = input;
-    const char *end = input + len;
-    const char *sortedPointer = optimizedTraveledPath(pointer, end);
+    const char *unSortedpointer = input;
+    const char *lastChar = input + len;
+    const char *sortedPointer = optimizedTraveledPath(unSortedpointer, lastChar);
+    const char *sortedlastChar = sortedPointer + strlen(sortedPointer);
 
-    solution.part1 = findPathTraveld(pointer, end);
-    solution.part2 = 0; // findPathTraveld(sortedPointer, end);
+    solution.part1 = findPathTraveld(unSortedpointer, lastChar);
+    solution.part2 = findPathTraveld(sortedPointer, sortedlastChar);
 
 #ifdef AOC_DEBUG
-    solution.debug = 0;
+    s_debug.sortedPath = sortedPointer;
+    s_debug.unSortedPath = sortedPointer;
+    solution.debug = &s_debug;
 #endif
     return solution;
 }
