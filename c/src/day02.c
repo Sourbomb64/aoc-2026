@@ -78,7 +78,7 @@ int findPathTraveld(const char *pointer, const char *end) {
 }
 
 char *optimizedTraveledPath(const char *pointer, const char *end) {
-    // Using Stable Counting sort.
+    // Using Stable Counting sort. (not really needed just doing it to learn)
     // as we know how many element are in the arrey (ie wayPoints)
     // we'll use the value of the waypoint as a way 'int' way of represnting our char.
 
