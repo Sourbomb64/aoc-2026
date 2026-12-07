@@ -50,7 +50,7 @@ int distances(char startLocatoin, char endLocation) {
 
     if (next == -1) {
 #ifdef AOC_DEBUG
-       printf("== end ==\n");
+        printf("== end ==\n");
 #endif
         return 0;
     }
@@ -78,13 +78,10 @@ int findPathTraveld(const char *pointer, const char *end) {
 }
 
 char *optimizedTraveledPath(const char *pointer, const char *end) {
-    // Using Stable Counting sort. (not really needed just doing it to learn)
-    // as we know how many element are in the arrey (ie wayPoints)
-    // we'll use the value of the waypoint as a way 'int' way of represnting our char.
+    // Using "Stable Counting Sort" Algorithm for this problem.
 
-    // Max value is know as we only have 'r' - 'v' commands
+    // Max value is know. Only have 'r' - 'v' waypoints.
     int maxVal = 6;
-    // init and creating our occurrences array
     int *cntArr = (int *)calloc(maxVal + 1, sizeof(int));
 
 #ifdef AOC_DEBUG
@@ -95,12 +92,10 @@ char *optimizedTraveledPath(const char *pointer, const char *end) {
     printf("\n");
 #endif
 
-    // value of the waypoint since we start at 'r'
-    // cntArr[wayPointValue('r')]++;
+    // we loop through to count the occurrences of our element store it in cntArr
     const char *firstChar = pointer;
     int index = 0;
     while (pointer < end) {
-        // value of the waypoint at each point along the way.
         int val = wayPointValue(*pointer);
         if (val != -1) {
             cntArr[val]++;
@@ -117,10 +112,19 @@ char *optimizedTraveledPath(const char *pointer, const char *end) {
     printf("\n");
 #endif
 
-    // compute prefix sum (the part i don't understand).
+    // Here compute our prefix here we can either have ascending or descending order
+    // depending if we prefix sum from the left or right.
+    // how many values have a key <= i (Ascending)
+    // how many values have a key >= i (Descending)
     for (int i = (maxVal - 1); i >= 0; i--) {
         cntArr[i] += cntArr[i + 1];
     }
+    // Code bellow is just for reading to see how Ascending would work
+    /*
+      for (int i = 1; i <= maxVal; i++) {
+          cntArr[i] += cntArr[i - 1];
+      }
+    */
 
 #ifdef AOC_DEBUG
     printf("output prefix sum (reversied)\n");
@@ -129,7 +133,20 @@ char *optimizedTraveledPath(const char *pointer, const char *end) {
     }
     printf("\n");
 #endif
-    // profit.
+    // Placement pass for our answer (going backwards means it's stable)
+    /* 
+   let's assume the element that have the same key ('r' - 'v') also have some meta data that we are 
+   not accounting for but we still the order they are in the list to remain. Like b#1, b#2 and b#3 (#n) 
+   being the meta data
+   and we need to keep that order. Well with a stable counting sort we pick up the first element (b#3) and
+   place it at the right most (or left most) index which 'b' is suppose to be at. BECAUSE we came at the
+   array backwards. If we just came at it forward we would have an non-stable counting sort meaning our grouping 
+   would end up like this b#3 b#2 b#1. If that meta data was important to the order we now lost it.
+
+   I just did stable sort as I'm already had my pointer at the end.
+
+   No example code i would encourage you check out this video for a better expiations.
+  */
     char *ans = (char *)malloc((index + 1) * sizeof(char));
     if (!ans) {
         free(cntArr);
