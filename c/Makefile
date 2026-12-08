@@ -1,7 +1,12 @@
-# Note: Required make file for libdargon aka the thing that 
-# is our rom framework. checkout url for more info and setup
+# Note: Required make file for building roms but not tests
 #
-include $(N64_INST)/include/n64.mk
+
+HOST_ONLY_TARGETS := tests install-unity clean
+ifeq ($(MAKECMDGOALS),)
+    include $(N64_INST)/include/n64.mk
+else ifneq ($(filter-out $(HOST_ONLY_TARGETS),$(MAKECMDGOALS)),)
+    include $(N64_INST)/include/n64.mk
+endif
 
 # ==========================================
 # Config 
