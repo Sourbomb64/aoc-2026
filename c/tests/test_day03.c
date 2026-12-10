@@ -38,7 +38,7 @@ char *test_day_input_path(int index) {
         filePath = "tests/data/day03-8-5s.txt";
         break;
     case 9:
-        filePath = "tests/data/day03-9-20s.txt";
+        filePath = "tests/data/day03-9-30s.txt";
         break;
     default:
         filePath = "tests/data/day03-0-1s.txt";

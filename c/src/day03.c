@@ -52,18 +52,19 @@ aoc_result_t solve_day(const char *input, size_t len) {
     int offSet = 0;
     int foundSqaures = 0;
 
+  // we can quit one row early as doing the final row we'll never find anything.
     while (pointerOne < end) {
 #ifdef AOC_DEBUG
     printf("==== Status ====\n");
     printf("Found Sqaures  : %d\n", foundSqaures);
     printf("Off set from the right: %d\n", offSet);
-    printf("Pointer One on index  %d\n:",(input - pointerOne));
+    printf("Pointer One on index  : %d\n",(pointerOne - input));
 #endif
         if (*pointerOne == '#') {
             pointerTwo++;
             while (*pointerTwo != '\n') {
 #ifdef AOC_DEBUG
-    printf("Pointer Two on index  %d:\n",(input - pointerTwo));
+    printf("Pointer Two on index : %d\n",(pointerTwo - input));
 #endif
                 if (*pointerTwo == '#' &&
                     checkAhead(input, (pointerTwo - pointerOne), maxRow, offSet)) {
